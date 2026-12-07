@@ -354,7 +354,7 @@
         "body": {
           "success": false,
           "messageId": null,
-          "deliveryStatus": "failed",
+          "deliveryStatus": "unknown",
           "channels": [],
           "errorCode": "SERVICE_UNAVAILABLE",
           "errorMessage": "Сервис временно недоступен. Попробуйте позже"
@@ -366,7 +366,7 @@
         "body": {
           "success": false,
           "messageId": null,
-          "deliveryStatus": "failed",
+          "deliveryStatus": "unknown",
           "channels": [],
           "errorCode": "INTERNAL_ERROR",
           "errorMessage": "Внутренняя ошибка сервиса. Попробуйте позже"
@@ -1045,6 +1045,184 @@
       },
       "errorCode": null,
       "errorMessage": null
+    }
+  },
+  "error_contract": {
+    "send_invalid_request": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "INVALID_REQUEST",
+        "errorMessage": "Запрос не прошёл валидацию"
+      }
+    },
+    "status_invalid_request": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "INVALID_REQUEST",
+        "errorMessage": "Запрос не прошёл валидацию"
+      }
+    },
+    "send_missing_auth": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "MISSING_AUTHENTICATION",
+        "errorMessage": "Требуются заголовки X-API-Key и X-User-Id"
+      }
+    },
+    "status_missing_auth": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "MISSING_AUTHENTICATION",
+        "errorMessage": "Требуются заголовки X-API-Key и X-User-Id"
+      }
+    },
+    "send_bad_auth": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "AUTHENTICATION_FAILED",
+        "errorMessage": "Не удалось аутентифицировать учётную запись"
+      }
+    },
+    "status_bad_auth": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "AUTHENTICATION_FAILED",
+        "errorMessage": "Не удалось аутентифицировать учётную запись"
+      }
+    },
+    "send_rate_limit": {
+      "status": 429,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "RATE_LIMIT_EXCEEDED",
+        "errorMessage": "Превышен лимит запросов. Попробуйте позже"
+      }
+    },
+    "status_rate_limit": {
+      "status": 429,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "RATE_LIMIT_EXCEEDED",
+        "errorMessage": "Превышен лимит запросов. Попробуйте позже"
+      }
+    },
+    "send_internal": {
+      "status": 500,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "unknown",
+        "channels": [],
+        "errorCode": "INTERNAL_ERROR",
+        "errorMessage": "Внутренняя ошибка сервиса. Попробуйте позже"
+      }
+    },
+    "status_internal": {
+      "status": 500,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "unknown",
+        "channels": [],
+        "errorCode": "INTERNAL_ERROR",
+        "errorMessage": "Внутренняя ошибка сервиса. Попробуйте позже"
+      }
+    },
+    "send_unavailable": {
+      "status": 500,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "unknown",
+        "channels": [],
+        "errorCode": "SERVICE_UNAVAILABLE",
+        "errorMessage": "Сервис временно недоступен. Попробуйте позже"
+      }
+    },
+    "status_unavailable": {
+      "status": 500,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "unknown",
+        "channels": [],
+        "errorCode": "SERVICE_UNAVAILABLE",
+        "errorMessage": "Сервис временно недоступен. Попробуйте позже"
+      }
+    },
+    "send_not_configured": {
+      "status": 500,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "SERVICE_NOT_CONFIGURED",
+        "errorMessage": "Сервис не настроен. Для отправки сообщений необходимо завершить регистрацию и настройку сервиса в личном кабинете."
+      }
+    },
+    "status_not_configured": {
+      "status": 500,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "SERVICE_NOT_CONFIGURED",
+        "errorMessage": "Сервис не настроен"
+      }
+    },
+    "status_not_found": {
+      "status": 404,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "unknown",
+        "channels": [],
+        "errorCode": "MESSAGE_NOT_FOUND",
+        "errorMessage": "Сообщение с указанным ID не найдено"
+      }
+    },
+    "send_conflict": {
+      "status": 409,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "DUPLICATE_IDEMPOTENCY_KEY",
+        "errorMessage": "Ключ уже использован для запроса с другим содержимым"
+      }
     }
   }
 }

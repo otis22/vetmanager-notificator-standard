@@ -175,6 +175,14 @@ paths:
                     channels: []
                     errorCode: "MISSING_CLINIC_ID"
                     errorMessage: "Поле clinicId обязательно для заполнения"
+                invalidRequest:
+                  value:
+                    success: false
+                    messageId: null
+                    deliveryStatus: failed
+                    channels: []
+                    errorCode: INVALID_REQUEST
+                    errorMessage: Запрос не прошёл валидацию
         '401': &authenticationError
           description: Отсутствует обязательный заголовок или не пройдена аутентификация учётной записи.
           content:
@@ -249,30 +257,36 @@ paths:
                     errorCode: "RATE_LIMIT_EXCEEDED"
                     errorMessage: "Превышен лимит запросов. Попробуйте позже"
         '500':
-          description: Внутренняя ошибка сервера или сервис не настроен
+          description: Внутренняя ошибка, временная недоступность или отсутствующая настройка.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
               examples:
                 internalError:
-                  summary: Внутренняя ошибка
                   value:
                     success: false
                     messageId: null
-                    deliveryStatus: "failed"
+                    deliveryStatus: unknown
                     channels: []
-                    errorCode: "INTERNAL_ERROR"
-                    errorMessage: "Внутренняя ошибка сервиса. Попробуйте позже"
+                    errorCode: INTERNAL_ERROR
+                    errorMessage: Внутренняя ошибка сервиса. Попробуйте позже
+                serviceUnavailable:
+                  value:
+                    success: false
+                    messageId: null
+                    deliveryStatus: unknown
+                    channels: []
+                    errorCode: SERVICE_UNAVAILABLE
+                    errorMessage: Сервис временно недоступен. Попробуйте позже
                 serviceNotConfigured:
-                  summary: Сервис не настроен
                   value:
                     success: false
                     messageId: null
-                    deliveryStatus: "failed"
+                    deliveryStatus: failed
                     channels: []
-                    errorCode: "SERVICE_NOT_CONFIGURED"
-                    errorMessage: "Сервис не настроен. Для отправки сообщений необходимо завершить регистрацию и настройку сервиса в личном кабинете."
+                    errorCode: SERVICE_NOT_CONFIGURED
+                    errorMessage: Сервис не настроен. Для отправки сообщений необходимо завершить регистрацию и настройку сервиса в личном кабинете.
 
   /status:
     get:
@@ -512,38 +526,107 @@ paths:
                       lastDeliveredAt: '2024-01-15T10:05:23Z'
                     errorCode: null
                     errorMessage: null
-        '401': *authenticationError
-        '404':
-          description: Сообщение не найдено
+        '400':
+          description: Ошибка валидации запроса; исправьте данные.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidRequest:
+                  value:
+                    success: false
+                    messageId: msg_123456789
+                    deliveryStatus: failed
+                    channels: []
+                    errorCode: INVALID_REQUEST
+                    errorMessage: Запрос не прошёл валидацию
+        '401':
+          description: Отсутствует заголовок или не пройдена аутентификация учётной записи.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                missingAuthentication:
+                  value:
+                    success: false
+                    messageId: msg_123456789
+                    deliveryStatus: failed
+                    channels: []
+                    errorCode: MISSING_AUTHENTICATION
+                    errorMessage: Требуются заголовки X-API-Key и X-User-Id
+                authenticationFailed:
+                  value:
+                    success: false
+                    messageId: msg_123456789
+                    deliveryStatus: failed
+                    channels: []
+                    errorCode: AUTHENTICATION_FAILED
+                    errorMessage: Не удалось аутентифицировать учётную запись
+        '404':
+          description: Сообщение не найдено или недоступно запрашивающей учётной записи.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                messageNotFound:
+                  value:
+                    success: false
+                    messageId: msg_123456789
+                    deliveryStatus: unknown
+                    channels: []
+                    errorCode: MESSAGE_NOT_FOUND
+                    errorMessage: Сообщение с указанным ID не найдено
+        '429':
+          description: Превышен лимит; отложите ограниченный повтор.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                rateLimitExceeded:
+                  value:
+                    success: false
+                    messageId: msg_123456789
+                    deliveryStatus: failed
+                    channels: []
+                    errorCode: RATE_LIMIT_EXCEEDED
+                    errorMessage: Превышен лимит запросов. Попробуйте позже
         '500':
-          description: Внутренняя ошибка сервера или сервис не настроен
+          description: Внутренняя ошибка, временная недоступность или отсутствующая настройка.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
               examples:
                 internalError:
-                  summary: Внутренняя ошибка
                   value:
                     success: false
-                    messageId: "msg_123456789"
-                    deliveryStatus: "unknown"
+                    messageId: msg_123456789
+                    deliveryStatus: unknown
                     channels: []
-                    errorCode: "INTERNAL_ERROR"
-                    errorMessage: "Внутренняя ошибка сервиса. Попробуйте позже"
+                    errorCode: INTERNAL_ERROR
+                    errorMessage: Внутренняя ошибка сервиса. Попробуйте позже
+                serviceUnavailable:
+                  value:
+                    success: false
+                    messageId: msg_123456789
+                    deliveryStatus: unknown
+                    channels: []
+                    errorCode: SERVICE_UNAVAILABLE
+                    errorMessage: Сервис временно недоступен. Попробуйте позже
                 serviceNotConfigured:
-                  summary: Сервис не настроен
                   value:
                     success: false
-                    messageId: "msg_123456789"
-                    deliveryStatus: "unknown"
+                    messageId: msg_123456789
+                    deliveryStatus: failed
                     channels: []
-                    errorCode: "SERVICE_NOT_CONFIGURED"
-                    errorMessage: "Сервис не настроен. Для проверки статуса завершите регистрацию и настройку сервиса в личном кабинете."
+                    errorCode: SERVICE_NOT_CONFIGURED
+                    errorMessage: Сервис не настроен
+
+
     post:
       tags:
         - messages
@@ -576,38 +659,105 @@ paths:
               schema:
                 $ref: '#/components/schemas/StatusResponse'
               examples: *statusContractExamples
-        '401': *authenticationError
-        '404':
-          description: Сообщение не найдено
+        '400':
+          description: Ошибка валидации запроса; исправьте данные.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidRequest:
+                  value:
+                    success: false
+                    messageId: msg_123456789
+                    deliveryStatus: failed
+                    channels: []
+                    errorCode: INVALID_REQUEST
+                    errorMessage: Запрос не прошёл валидацию
+        '401':
+          description: Отсутствует заголовок или не пройдена аутентификация учётной записи.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                missingAuthentication:
+                  value:
+                    success: false
+                    messageId: msg_123456789
+                    deliveryStatus: failed
+                    channels: []
+                    errorCode: MISSING_AUTHENTICATION
+                    errorMessage: Требуются заголовки X-API-Key и X-User-Id
+                authenticationFailed:
+                  value:
+                    success: false
+                    messageId: msg_123456789
+                    deliveryStatus: failed
+                    channels: []
+                    errorCode: AUTHENTICATION_FAILED
+                    errorMessage: Не удалось аутентифицировать учётную запись
+        '404':
+          description: Сообщение не найдено или недоступно запрашивающей учётной записи.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                messageNotFound:
+                  value:
+                    success: false
+                    messageId: msg_123456789
+                    deliveryStatus: unknown
+                    channels: []
+                    errorCode: MESSAGE_NOT_FOUND
+                    errorMessage: Сообщение с указанным ID не найдено
+        '429':
+          description: Превышен лимит; отложите ограниченный повтор.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                rateLimitExceeded:
+                  value:
+                    success: false
+                    messageId: msg_123456789
+                    deliveryStatus: failed
+                    channels: []
+                    errorCode: RATE_LIMIT_EXCEEDED
+                    errorMessage: Превышен лимит запросов. Попробуйте позже
         '500':
-          description: Внутренняя ошибка сервера или сервис не настроен
+          description: Внутренняя ошибка, временная недоступность или отсутствующая настройка.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
               examples:
                 internalError:
-                  summary: Внутренняя ошибка
                   value:
                     success: false
-                    messageId: "msg_123456789"
-                    deliveryStatus: "unknown"
+                    messageId: msg_123456789
+                    deliveryStatus: unknown
                     channels: []
-                    errorCode: "INTERNAL_ERROR"
-                    errorMessage: "Внутренняя ошибка сервиса. Попробуйте позже"
+                    errorCode: INTERNAL_ERROR
+                    errorMessage: Внутренняя ошибка сервиса. Попробуйте позже
+                serviceUnavailable:
+                  value:
+                    success: false
+                    messageId: msg_123456789
+                    deliveryStatus: unknown
+                    channels: []
+                    errorCode: SERVICE_UNAVAILABLE
+                    errorMessage: Сервис временно недоступен. Попробуйте позже
                 serviceNotConfigured:
-                  summary: Сервис не настроен
                   value:
                     success: false
-                    messageId: "msg_123456789"
-                    deliveryStatus: "unknown"
+                    messageId: msg_123456789
+                    deliveryStatus: failed
                     channels: []
-                    errorCode: "SERVICE_NOT_CONFIGURED"
-                    errorMessage: "Сервис не настроен. Для проверки статуса завершите регистрацию и настройку сервиса в личном кабинете."
+                    errorCode: SERVICE_NOT_CONFIGURED
+                    errorMessage: Сервис не настроен
 
   /status/batch:
     post:
