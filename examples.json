@@ -1045,6 +1045,123 @@
       },
       "errorCode": null,
       "errorMessage": null
+    },
+    "optional_timeout_fallback_sent": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "sent",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "queued",
+          "statusCode": "UNKNOWN",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": true,
+          "order": 1,
+          "errorCode": "CHANNEL_TIMEOUT",
+          "errorMessage": "Исход попытки не подтверждён"
+        },
+        {
+          "channel": "wazapa",
+          "status": "sent",
+          "statusCode": "SENT",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": true,
+          "order": 2,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 2,
+        "deliveredChannels": 0,
+        "failedChannels": 0,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "required_timeout_fallback_sent": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "queued",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "queued",
+          "statusCode": "UNKNOWN",
+          "deliveredAt": null,
+          "isRequired": true,
+          "isCascade": false,
+          "order": null,
+          "errorCode": "CHANNEL_TIMEOUT",
+          "errorMessage": "Исход попытки не подтверждён"
+        },
+        {
+          "channel": "wazapa",
+          "status": "sent",
+          "statusCode": "SENT",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": true,
+          "order": 2,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 2,
+        "deliveredChannels": 0,
+        "failedChannels": 0,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "optional_late_delivery_after_fallback_sent": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "delivered",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "delivered",
+          "statusCode": "DELIVERED",
+          "deliveredAt": "2024-01-15T10:05:23Z",
+          "isRequired": false,
+          "isCascade": true,
+          "order": 1,
+          "errorCode": null,
+          "errorMessage": null
+        },
+        {
+          "channel": "wazapa",
+          "status": "sent",
+          "statusCode": "SENT",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": true,
+          "order": 2,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 2,
+        "deliveredChannels": 1,
+        "failedChannels": 0,
+        "requiredDelivered": false,
+        "firstDeliveredAt": "2024-01-15T10:05:23Z",
+        "lastDeliveredAt": "2024-01-15T10:05:23Z"
+      },
+      "errorCode": null,
+      "errorMessage": null
     }
   }
 }
