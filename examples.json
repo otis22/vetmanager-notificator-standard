@@ -492,7 +492,7 @@
             "totalChannels": 1,
             "deliveredChannels": 1,
             "failedChannels": 0,
-            "requiredDelivered": true,
+            "requiredDelivered": false,
             "firstDeliveredAt": "2024-01-15T10:05:23Z",
             "lastDeliveredAt": "2024-01-15T10:05:23Z"
           },
@@ -535,7 +535,7 @@
             "totalChannels": 2,
             "deliveredChannels": 1,
             "failedChannels": 1,
-            "requiredDelivered": true,
+            "requiredDelivered": false,
             "firstDeliveredAt": "2024-01-15T10:05:30Z",
             "lastDeliveredAt": "2024-01-15T10:05:30Z"
           },
@@ -556,7 +556,7 @@
               "status": "delivered",
               "statusCode": "DELIVERED",
               "deliveredAt": "2024-01-15T10:05:20Z",
-              "isRequired": false,
+              "isRequired": true,
               "isCascade": false,
               "order": null,
               "errorCode": null,
@@ -567,7 +567,7 @@
               "status": "failed",
               "statusCode": "NOT_DELIVERED",
               "deliveredAt": null,
-              "isRequired": false,
+              "isRequired": true,
               "isCascade": false,
               "order": null,
               "errorCode": "CHANNEL_ERROR",
@@ -578,7 +578,7 @@
             "totalChannels": 2,
             "deliveredChannels": 1,
             "failedChannels": 1,
-            "requiredDelivered": true,
+            "requiredDelivered": false,
             "firstDeliveredAt": "2024-01-15T10:05:20Z",
             "lastDeliveredAt": "2024-01-15T10:05:20Z"
           },
@@ -649,7 +649,7 @@
             "totalChannels": 1,
             "deliveredChannels": 0,
             "failedChannels": 0,
-            "requiredDelivered": true
+            "requiredDelivered": false
           },
           "errorCode": null,
           "errorMessage": null
@@ -679,7 +679,7 @@
             "totalChannels": 1,
             "deliveredChannels": 0,
             "failedChannels": 0,
-            "requiredDelivered": true
+            "requiredDelivered": false
           },
           "errorCode": null,
           "errorMessage": null
@@ -745,7 +745,7 @@
                 "totalChannels": 1,
                 "deliveredChannels": 1,
                 "failedChannels": 0,
-                "requiredDelivered": true,
+                "requiredDelivered": false,
                 "firstDeliveredAt": "2024-01-15T10:05:23Z",
                 "lastDeliveredAt": "2024-01-15T10:05:23Z"
               },
@@ -779,7 +779,7 @@
                 "totalChannels": 1,
                 "deliveredChannels": 0,
                 "failedChannels": 0,
-                "requiredDelivered": true
+                "requiredDelivered": false
               },
               "errorCode": null,
               "errorMessage": null
@@ -797,6 +797,254 @@
           "errorMessage": "Массив messageIds пуст или содержит более 100 элементов"
         }
       }
+    }
+  },
+  "status_contract": {
+    "queued": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "queued",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "queued",
+          "statusCode": "QUEUED",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": false,
+          "order": null,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 1,
+        "deliveredChannels": 0,
+        "failedChannels": 0,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "sent_smsc": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "sent",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "sent",
+          "statusCode": "SENT",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": false,
+          "order": null,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 1,
+        "deliveredChannels": 0,
+        "failedChannels": 0,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "sent_wazapa": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "sent",
+      "channels": [
+        {
+          "channel": "wazapa",
+          "status": "sent",
+          "statusCode": "SENT",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": false,
+          "order": null,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 1,
+        "deliveredChannels": 0,
+        "failedChannels": 0,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "delivered_receipt": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "delivered",
+      "channels": [
+        {
+          "channel": "messagio",
+          "status": "delivered",
+          "statusCode": "DELIVERED",
+          "deliveredAt": "2024-01-15T10:05:23Z",
+          "isRequired": true,
+          "isCascade": false,
+          "order": null,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 1,
+        "deliveredChannels": 1,
+        "failedChannels": 0,
+        "requiredDelivered": true,
+        "firstDeliveredAt": "2024-01-15T10:05:23Z",
+        "lastDeliveredAt": "2024-01-15T10:05:23Z"
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "timeout_unknown": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "queued",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "queued",
+          "statusCode": "UNKNOWN",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": false,
+          "order": null,
+          "errorCode": "CHANNEL_TIMEOUT",
+          "errorMessage": "Исход попытки не подтверждён"
+        }
+      ],
+      "summary": {
+        "totalChannels": 1,
+        "deliveredChannels": 0,
+        "failedChannels": 0,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "failed_final": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "failed",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "failed",
+          "statusCode": "NOT_DELIVERED",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": false,
+          "order": null,
+          "errorCode": "CHANNEL_ERROR",
+          "errorMessage": "Подтверждён отказ"
+        }
+      ],
+      "summary": {
+        "totalChannels": 1,
+        "deliveredChannels": 0,
+        "failedChannels": 1,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "fallback_sent": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "sent",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "failed",
+          "statusCode": "NOT_DELIVERED",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": true,
+          "order": 1,
+          "errorCode": "CHANNEL_ERROR",
+          "errorMessage": "Подтверждён отказ"
+        },
+        {
+          "channel": "wazapa",
+          "status": "sent",
+          "statusCode": "SENT",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": true,
+          "order": 2,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 2,
+        "deliveredChannels": 0,
+        "failedChannels": 1,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "required_partial": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "partial",
+      "channels": [
+        {
+          "channel": "messagio",
+          "status": "delivered",
+          "statusCode": "DELIVERED",
+          "deliveredAt": "2024-01-15T10:05:23Z",
+          "isRequired": true,
+          "isCascade": false,
+          "order": null,
+          "errorCode": null,
+          "errorMessage": null
+        },
+        {
+          "channel": "smsc",
+          "status": "failed",
+          "statusCode": "NOT_DELIVERED",
+          "deliveredAt": null,
+          "isRequired": true,
+          "isCascade": false,
+          "order": null,
+          "errorCode": "CHANNEL_ERROR",
+          "errorMessage": "Подтверждён отказ"
+        }
+      ],
+      "summary": {
+        "totalChannels": 2,
+        "deliveredChannels": 1,
+        "failedChannels": 1,
+        "requiredDelivered": false,
+        "firstDeliveredAt": "2024-01-15T10:05:23Z",
+        "lastDeliveredAt": "2024-01-15T10:05:23Z"
+      },
+      "errorCode": null,
+      "errorMessage": null
     }
   }
 }
