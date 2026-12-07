@@ -841,7 +841,6 @@ curl -X GET "https://api.example.com/v1/status?messageId=msg_123456789" \
 - `MESSAGE_TOO_LONG` - Сообщение превышает допустимую длину (максимум 10000 символов)
 - `MISSING_CLIENT_ID` - Отсутствует обязательное поле clientId
 - `MISSING_CLINIC_ID` - Отсутствует обязательное поле clinicId
-- `DUPLICATE_IDEMPOTENCY_KEY` (HTTP 409) - Активный ключ использован с другим содержимым в той же области; исходное сообщение не меняется
 
 #### Ошибки аутентификации (HTTP 401)
 
@@ -851,6 +850,10 @@ curl -X GET "https://api.example.com/v1/status?messageId=msg_123456789" \
 #### Ошибки оплаты (HTTP 402)
 
 - `INSUFFICIENT_BALANCE` - Недостаточно средств на балансе
+
+#### Конфликт идемпотентности (HTTP 409)
+
+- `DUPLICATE_IDEMPOTENCY_KEY` - Активный ключ использован с другим содержимым в той же области; исходное сообщение не меняется
 
 #### Ошибки лимитов (HTTP 429)
 
