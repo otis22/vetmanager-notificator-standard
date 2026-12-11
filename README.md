@@ -718,7 +718,7 @@ curl -X POST https://api.example.com/v1/send \
     "sender": "VetManager",
     "clientId": "12345",
     "clinicId": "67890",
-    "idempotencyKey": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6"
+    "idempotencyKey": "example_readme_curl_001"
   }'
 ```
 
