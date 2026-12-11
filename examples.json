@@ -30,6 +30,163 @@
           "sender": "VetManager",
           "clientId": "12345",
           "clinicId": "67890",
+          "idempotencyKey": "example_no_email_001"
+        }
+      },
+      "without_key": {
+        "description": "Без ключа, без защиты от повтора",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
+        "body": {
+          "recipient": "79001234567",
+          "email": "user@example.com",
+          "message": "Напоминание о приеме завтра в 10:00 🐾",
+          "sender": "VetManager",
+          "clientId": "12345",
+          "clinicId": "67890"
+        }
+      },
+      "null_key": {
+        "description": "Null вместо ключа, без защиты от повтора",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
+        "body": {
+          "recipient": "79001234567",
+          "email": "user@example.com",
+          "message": "Напоминание о приеме завтра в 10:00 🐾",
+          "sender": "VetManager",
+          "clientId": "12345",
+          "clinicId": "67890",
+          "idempotencyKey": null
+        }
+      },
+      "same_key_other_message": {
+        "description": "Тот же ключ, другой текст",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
+        "body": {
+          "recipient": "79001234567",
+          "email": "user@example.com",
+          "message": "Другое напоминание",
+          "sender": "VetManager",
+          "clientId": "12345",
+          "clinicId": "67890",
+          "idempotencyKey": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6"
+        }
+      },
+      "same_key_other_clinic": {
+        "description": "Тот же ключ, другая клиника",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
+        "body": {
+          "recipient": "79001234567",
+          "email": "user@example.com",
+          "message": "Напоминание о приеме завтра в 10:00 🐾",
+          "sender": "VetManager",
+          "clientId": "12345",
+          "clinicId": "67891",
+          "idempotencyKey": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6"
+        }
+      },
+      "same_key_other_email": {
+        "description": "Тот же ключ, другой email",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
+        "body": {
+          "recipient": "79001234567",
+          "email": "other@example.com",
+          "message": "Напоминание о приеме завтра в 10:00 🐾",
+          "sender": "VetManager",
+          "clientId": "12345",
+          "clinicId": "67890",
+          "idempotencyKey": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6"
+        }
+      },
+      "same_key_no_email": {
+        "description": "Тот же ключ, email отсутствует",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
+        "body": {
+          "recipient": "79001234567",
+          "message": "Напоминание о приеме завтра в 10:00 🐾",
+          "sender": "VetManager",
+          "clientId": "12345",
+          "clinicId": "67890",
+          "idempotencyKey": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6"
+        }
+      },
+      "same_key_null_email": {
+        "description": "Тот же ключ, email равен null",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
+        "body": {
+          "recipient": "79001234567",
+          "email": null,
+          "message": "Напоминание о приеме завтра в 10:00 🐾",
+          "sender": "VetManager",
+          "clientId": "12345",
+          "clinicId": "67890",
+          "idempotencyKey": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6"
+        }
+      },
+      "without_sender": {
+        "description": "Тот же ключ, sender отсутствует",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
+        "body": {
+          "recipient": "79001234567",
+          "email": "user@example.com",
+          "message": "Напоминание о приеме завтра в 10:00 🐾",
+          "clientId": "12345",
+          "clinicId": "67890",
+          "idempotencyKey": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6"
+        }
+      },
+      "null_sender": {
+        "description": "Тот же ключ, sender равен null",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
+        "body": {
+          "recipient": "79001234567",
+          "email": "user@example.com",
+          "message": "Напоминание о приеме завтра в 10:00 🐾",
+          "sender": null,
+          "clientId": "12345",
+          "clinicId": "67890",
+          "idempotencyKey": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6"
+        }
+      },
+      "explicit_sender": {
+        "description": "Тот же ключ и явно указанное прежнее значение sender (контроль идентичного повтора)",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
+        "body": {
+          "recipient": "79001234567",
+          "email": "user@example.com",
+          "message": "Напоминание о приеме завтра в 10:00 🐾",
+          "sender": "VetManager",
+          "clientId": "12345",
+          "clinicId": "67890",
           "idempotencyKey": "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6"
         }
       }
@@ -197,7 +354,7 @@
         "body": {
           "success": false,
           "messageId": null,
-          "deliveryStatus": "failed",
+          "deliveryStatus": "unknown",
           "channels": [],
           "errorCode": "SERVICE_UNAVAILABLE",
           "errorMessage": "Сервис временно недоступен. Попробуйте позже"
@@ -209,7 +366,7 @@
         "body": {
           "success": false,
           "messageId": null,
-          "deliveryStatus": "failed",
+          "deliveryStatus": "unknown",
           "channels": [],
           "errorCode": "INTERNAL_ERROR",
           "errorMessage": "Внутренняя ошибка сервиса. Попробуйте позже"
@@ -228,23 +385,13 @@
         }
       },
       "duplicate_idempotency_key": {
-        "description": "Дубликат ключа идемпотентности - возвращается существующий messageId",
+        "description": "Идентичный повтор, пока исходное сообщение в очереди",
         "status": 201,
         "body": {
           "success": true,
-          "messageId": "msg_existing_123",
+          "messageId": "msg_123456789",
           "deliveryStatus": "queued",
-          "channels": [
-            {
-              "channel": "messagio",
-              "status": "queued",
-              "isRequired": false,
-              "isCascade": true,
-              "order": 1,
-              "errorCode": null,
-              "errorMessage": null
-            }
-          ],
+          "channels": [],
           "errorCode": null,
           "errorMessage": null
         }
@@ -259,6 +406,40 @@
           "channels": [],
           "errorCode": "MISSING_AUTHENTICATION",
           "errorMessage": "Требуются заголовки X-API-Key и X-User-Id"
+        }
+      },
+      "idempotent_repeat_delivered": {
+        "description": "Идентичный повтор после доставки исходного сообщения",
+        "status": 201,
+        "body": {
+          "success": true,
+          "messageId": "msg_123456789",
+          "deliveryStatus": "delivered",
+          "channels": [
+            {
+              "channel": "messagio",
+              "status": "delivered",
+              "isRequired": false,
+              "isCascade": true,
+              "order": 1,
+              "errorCode": null,
+              "errorMessage": null
+            }
+          ],
+          "errorCode": null,
+          "errorMessage": null
+        }
+      },
+      "idempotency_conflict": {
+        "description": "Тот же активный ключ, другое содержимое; исходное сообщение не меняется",
+        "status": 409,
+        "body": {
+          "success": false,
+          "messageId": null,
+          "deliveryStatus": "failed",
+          "channels": [],
+          "errorCode": "DUPLICATE_IDEMPOTENCY_KEY",
+          "errorMessage": "Ключ уже использован для запроса с другим содержимым"
         }
       }
     }
@@ -311,7 +492,7 @@
             "totalChannels": 1,
             "deliveredChannels": 1,
             "failedChannels": 0,
-            "requiredDelivered": true,
+            "requiredDelivered": false,
             "firstDeliveredAt": "2024-01-15T10:05:23Z",
             "lastDeliveredAt": "2024-01-15T10:05:23Z"
           },
@@ -354,7 +535,7 @@
             "totalChannels": 2,
             "deliveredChannels": 1,
             "failedChannels": 1,
-            "requiredDelivered": true,
+            "requiredDelivered": false,
             "firstDeliveredAt": "2024-01-15T10:05:30Z",
             "lastDeliveredAt": "2024-01-15T10:05:30Z"
           },
@@ -375,7 +556,7 @@
               "status": "delivered",
               "statusCode": "DELIVERED",
               "deliveredAt": "2024-01-15T10:05:20Z",
-              "isRequired": false,
+              "isRequired": true,
               "isCascade": false,
               "order": null,
               "errorCode": null,
@@ -386,7 +567,7 @@
               "status": "failed",
               "statusCode": "NOT_DELIVERED",
               "deliveredAt": null,
-              "isRequired": false,
+              "isRequired": true,
               "isCascade": false,
               "order": null,
               "errorCode": "CHANNEL_ERROR",
@@ -397,7 +578,7 @@
             "totalChannels": 2,
             "deliveredChannels": 1,
             "failedChannels": 1,
-            "requiredDelivered": true,
+            "requiredDelivered": false,
             "firstDeliveredAt": "2024-01-15T10:05:20Z",
             "lastDeliveredAt": "2024-01-15T10:05:20Z"
           },
@@ -468,7 +649,7 @@
             "totalChannels": 1,
             "deliveredChannels": 0,
             "failedChannels": 0,
-            "requiredDelivered": true
+            "requiredDelivered": false
           },
           "errorCode": null,
           "errorMessage": null
@@ -498,7 +679,7 @@
             "totalChannels": 1,
             "deliveredChannels": 0,
             "failedChannels": 0,
-            "requiredDelivered": true
+            "requiredDelivered": false
           },
           "errorCode": null,
           "errorMessage": null
@@ -564,7 +745,7 @@
                 "totalChannels": 1,
                 "deliveredChannels": 1,
                 "failedChannels": 0,
-                "requiredDelivered": true,
+                "requiredDelivered": false,
                 "firstDeliveredAt": "2024-01-15T10:05:23Z",
                 "lastDeliveredAt": "2024-01-15T10:05:23Z"
               },
@@ -598,7 +779,7 @@
                 "totalChannels": 1,
                 "deliveredChannels": 0,
                 "failedChannels": 0,
-                "requiredDelivered": true
+                "requiredDelivered": false
               },
               "errorCode": null,
               "errorMessage": null
@@ -615,6 +796,549 @@
           "errorCode": "INVALID_REQUEST",
           "errorMessage": "Массив messageIds пуст или содержит более 100 элементов"
         }
+      }
+    }
+  },
+  "status_contract": {
+    "queued": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "queued",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "queued",
+          "statusCode": "QUEUED",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": false,
+          "order": null,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 1,
+        "deliveredChannels": 0,
+        "failedChannels": 0,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "sent_smsc": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "sent",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "sent",
+          "statusCode": "SENT",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": false,
+          "order": null,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 1,
+        "deliveredChannels": 0,
+        "failedChannels": 0,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "sent_wazapa": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "sent",
+      "channels": [
+        {
+          "channel": "wazapa",
+          "status": "sent",
+          "statusCode": "SENT",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": false,
+          "order": null,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 1,
+        "deliveredChannels": 0,
+        "failedChannels": 0,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "delivered_receipt": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "delivered",
+      "channels": [
+        {
+          "channel": "messagio",
+          "status": "delivered",
+          "statusCode": "DELIVERED",
+          "deliveredAt": "2024-01-15T10:05:23Z",
+          "isRequired": true,
+          "isCascade": false,
+          "order": null,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 1,
+        "deliveredChannels": 1,
+        "failedChannels": 0,
+        "requiredDelivered": true,
+        "firstDeliveredAt": "2024-01-15T10:05:23Z",
+        "lastDeliveredAt": "2024-01-15T10:05:23Z"
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "timeout_unknown": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "queued",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "queued",
+          "statusCode": "UNKNOWN",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": false,
+          "order": null,
+          "errorCode": "CHANNEL_TIMEOUT",
+          "errorMessage": "Исход попытки не подтверждён"
+        }
+      ],
+      "summary": {
+        "totalChannels": 1,
+        "deliveredChannels": 0,
+        "failedChannels": 0,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "failed_final": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "failed",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "failed",
+          "statusCode": "NOT_DELIVERED",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": false,
+          "order": null,
+          "errorCode": "CHANNEL_ERROR",
+          "errorMessage": "Подтверждён отказ"
+        }
+      ],
+      "summary": {
+        "totalChannels": 1,
+        "deliveredChannels": 0,
+        "failedChannels": 1,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "fallback_sent": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "sent",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "failed",
+          "statusCode": "NOT_DELIVERED",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": true,
+          "order": 1,
+          "errorCode": "CHANNEL_ERROR",
+          "errorMessage": "Подтверждён отказ"
+        },
+        {
+          "channel": "wazapa",
+          "status": "sent",
+          "statusCode": "SENT",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": true,
+          "order": 2,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 2,
+        "deliveredChannels": 0,
+        "failedChannels": 1,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "required_partial": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "partial",
+      "channels": [
+        {
+          "channel": "messagio",
+          "status": "delivered",
+          "statusCode": "DELIVERED",
+          "deliveredAt": "2024-01-15T10:05:23Z",
+          "isRequired": true,
+          "isCascade": false,
+          "order": null,
+          "errorCode": null,
+          "errorMessage": null
+        },
+        {
+          "channel": "smsc",
+          "status": "failed",
+          "statusCode": "NOT_DELIVERED",
+          "deliveredAt": null,
+          "isRequired": true,
+          "isCascade": false,
+          "order": null,
+          "errorCode": "CHANNEL_ERROR",
+          "errorMessage": "Подтверждён отказ"
+        }
+      ],
+      "summary": {
+        "totalChannels": 2,
+        "deliveredChannels": 1,
+        "failedChannels": 1,
+        "requiredDelivered": false,
+        "firstDeliveredAt": "2024-01-15T10:05:23Z",
+        "lastDeliveredAt": "2024-01-15T10:05:23Z"
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "optional_timeout_fallback_sent": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "sent",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "queued",
+          "statusCode": "UNKNOWN",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": true,
+          "order": 1,
+          "errorCode": "CHANNEL_TIMEOUT",
+          "errorMessage": "Исход попытки не подтверждён"
+        },
+        {
+          "channel": "wazapa",
+          "status": "sent",
+          "statusCode": "SENT",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": true,
+          "order": 2,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 2,
+        "deliveredChannels": 0,
+        "failedChannels": 0,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "required_timeout_fallback_sent": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "queued",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "queued",
+          "statusCode": "UNKNOWN",
+          "deliveredAt": null,
+          "isRequired": true,
+          "isCascade": false,
+          "order": null,
+          "errorCode": "CHANNEL_TIMEOUT",
+          "errorMessage": "Исход попытки не подтверждён"
+        },
+        {
+          "channel": "wazapa",
+          "status": "sent",
+          "statusCode": "SENT",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": true,
+          "order": 2,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 2,
+        "deliveredChannels": 0,
+        "failedChannels": 0,
+        "requiredDelivered": false,
+        "firstDeliveredAt": null,
+        "lastDeliveredAt": null
+      },
+      "errorCode": null,
+      "errorMessage": null
+    },
+    "optional_late_delivery_after_fallback_sent": {
+      "success": true,
+      "messageId": "msg_123456789",
+      "deliveryStatus": "delivered",
+      "channels": [
+        {
+          "channel": "smsc",
+          "status": "delivered",
+          "statusCode": "DELIVERED",
+          "deliveredAt": "2024-01-15T10:05:23Z",
+          "isRequired": false,
+          "isCascade": true,
+          "order": 1,
+          "errorCode": null,
+          "errorMessage": null
+        },
+        {
+          "channel": "wazapa",
+          "status": "sent",
+          "statusCode": "SENT",
+          "deliveredAt": null,
+          "isRequired": false,
+          "isCascade": true,
+          "order": 2,
+          "errorCode": null,
+          "errorMessage": null
+        }
+      ],
+      "summary": {
+        "totalChannels": 2,
+        "deliveredChannels": 1,
+        "failedChannels": 0,
+        "requiredDelivered": false,
+        "firstDeliveredAt": "2024-01-15T10:05:23Z",
+        "lastDeliveredAt": "2024-01-15T10:05:23Z"
+      },
+      "errorCode": null,
+      "errorMessage": null
+    }
+  },
+  "error_contract": {
+    "send_invalid_request": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "INVALID_REQUEST",
+        "errorMessage": "Запрос не прошёл валидацию"
+      }
+    },
+    "status_invalid_request": {
+      "status": 400,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "INVALID_REQUEST",
+        "errorMessage": "Запрос не прошёл валидацию"
+      }
+    },
+    "send_missing_auth": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "MISSING_AUTHENTICATION",
+        "errorMessage": "Требуются заголовки X-API-Key и X-User-Id"
+      }
+    },
+    "status_missing_auth": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "MISSING_AUTHENTICATION",
+        "errorMessage": "Требуются заголовки X-API-Key и X-User-Id"
+      }
+    },
+    "send_bad_auth": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "AUTHENTICATION_FAILED",
+        "errorMessage": "Не удалось аутентифицировать учётную запись"
+      }
+    },
+    "status_bad_auth": {
+      "status": 401,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "AUTHENTICATION_FAILED",
+        "errorMessage": "Не удалось аутентифицировать учётную запись"
+      }
+    },
+    "send_rate_limit": {
+      "status": 429,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "RATE_LIMIT_EXCEEDED",
+        "errorMessage": "Превышен лимит запросов. Попробуйте позже"
+      }
+    },
+    "status_rate_limit": {
+      "status": 429,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "RATE_LIMIT_EXCEEDED",
+        "errorMessage": "Превышен лимит запросов. Попробуйте позже"
+      }
+    },
+    "send_internal": {
+      "status": 500,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "unknown",
+        "channels": [],
+        "errorCode": "INTERNAL_ERROR",
+        "errorMessage": "Внутренняя ошибка сервиса. Попробуйте позже"
+      }
+    },
+    "status_internal": {
+      "status": 500,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "unknown",
+        "channels": [],
+        "errorCode": "INTERNAL_ERROR",
+        "errorMessage": "Внутренняя ошибка сервиса. Попробуйте позже"
+      }
+    },
+    "send_unavailable": {
+      "status": 500,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "unknown",
+        "channels": [],
+        "errorCode": "SERVICE_UNAVAILABLE",
+        "errorMessage": "Сервис временно недоступен. Попробуйте позже"
+      }
+    },
+    "status_unavailable": {
+      "status": 500,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "unknown",
+        "channels": [],
+        "errorCode": "SERVICE_UNAVAILABLE",
+        "errorMessage": "Сервис временно недоступен. Попробуйте позже"
+      }
+    },
+    "send_not_configured": {
+      "status": 500,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "SERVICE_NOT_CONFIGURED",
+        "errorMessage": "Сервис не настроен. Для отправки сообщений необходимо завершить регистрацию и настройку сервиса в личном кабинете."
+      }
+    },
+    "status_not_configured": {
+      "status": 500,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "SERVICE_NOT_CONFIGURED",
+        "errorMessage": "Сервис не настроен"
+      }
+    },
+    "status_not_found": {
+      "status": 404,
+      "body": {
+        "success": false,
+        "messageId": "msg_123456789",
+        "deliveryStatus": "unknown",
+        "channels": [],
+        "errorCode": "MESSAGE_NOT_FOUND",
+        "errorMessage": "Сообщение с указанным ID не найдено"
+      }
+    },
+    "send_conflict": {
+      "status": 409,
+      "body": {
+        "success": false,
+        "messageId": null,
+        "deliveryStatus": "failed",
+        "channels": [],
+        "errorCode": "DUPLICATE_IDEMPOTENCY_KEY",
+        "errorMessage": "Ключ уже использован для запроса с другим содержимым"
       }
     }
   }
