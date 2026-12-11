@@ -3,6 +3,10 @@
     "request": {
       "basic": {
         "description": "Базовый запрос на отправку сообщения",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
         "body": {
           "recipient": "79001234567",
           "email": "user@example.com",
@@ -15,6 +19,10 @@
       },
       "email_null": {
         "description": "Запрос с email, установленным в null",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
         "body": {
           "recipient": "79001234567",
           "email": null,
@@ -160,7 +168,7 @@
         }
       },
       "error_authentication": {
-        "description": "Ошибка аутентификации",
+        "description": "Неверная пара учётной записи и токена",
         "status": 401,
         "body": {
           "success": false,
@@ -168,7 +176,7 @@
           "deliveryStatus": "failed",
           "channels": [],
           "errorCode": "AUTHENTICATION_FAILED",
-          "errorMessage": "Неверный токен аутентификации"
+          "errorMessage": "Не удалось аутентифицировать учётную запись"
         }
       },
       "error_rate_limit": {
@@ -240,6 +248,18 @@
           "errorCode": null,
           "errorMessage": null
         }
+      },
+      "error_missing_authentication": {
+        "description": "Отсутствует X-API-Key или X-User-Id",
+        "status": 401,
+        "body": {
+          "success": false,
+          "messageId": null,
+          "deliveryStatus": "failed",
+          "channels": [],
+          "errorCode": "MISSING_AUTHENTICATION",
+          "errorMessage": "Требуются заголовки X-API-Key и X-User-Id"
+        }
       }
     }
   },
@@ -247,8 +267,23 @@
     "request": {
       "get": {
         "description": "GET запрос на проверку статуса",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
         "method": "GET",
         "url": "/v1/status?messageId=msg_123456789"
+      },
+      "post": {
+        "description": "POST запрос на проверку статуса",
+        "method": "POST",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
+        "body": {
+          "messageId": "msg_123456789"
+        }
       }
     },
     "response": {
@@ -487,6 +522,10 @@
     "request": {
       "basic": {
         "description": "Batch запрос на проверку статусов нескольких сообщений",
+        "headers": {
+          "X-API-Key": "example_token",
+          "X-User-Id": "11111111-1111-4111-8111-111111111111"
+        },
         "method": "POST",
         "body": {
           "messageIds": [
@@ -580,4 +619,3 @@
     }
   }
 }
-
